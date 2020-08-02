@@ -18,6 +18,13 @@ We use [protobuf/protoc_plugin](https://github.com/dart-lang/protobuf/tree/maste
 From [CORS for JS and Ionic – IGDB API v3 (3000) docs](https://api-docs.igdb.com/?shell#cors-for-js-and-ionic):
 > This feature is not yet available. In the mean time where you can set up a [proxy server](https://stackoverflow.com/questions/25468100/simple-php-proxy-with-persistent-url), [Ionic](https://blog.ionicframework.com/handling-cors-issues-in-ionic/) also has a guide for this.
 
+
+### Solve with Cloud Function? 
+
+[7kfpun/cors-proxy: CORS Proxy calls with Cloud Functions](https://github.com/7kfpun/cors-proxy) 
+
+[how to self-host an instance of cors-anywhere on firebase function · Issue #160 · Rob--W/cors-anywhere](https://github.com/Rob--W/cors-anywhere/issues/160)
+
 ### Solve with Firebase Hosting? 
 
 Specify URL that goes [via Firebase Hosting](https://firebase.google.com/docs/hosting/functions) so it's on the same domain as my app? 
