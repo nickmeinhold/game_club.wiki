@@ -1,7 +1,7 @@
 
 ## Generating Client libs 
 
-A [Protobuf File](https://api-docs.igdb.com/?shell#protobuf-file) is provided. 
+A [Protobuf File](https://api-docs.igdb.com/?shell#protobuf-file) is provided. See [conversion tool](https://api-docs.igdb.com/?shell#conversion-tool) for how to use the V3 API. 
 
 ### Typescript 
 
