@@ -1,0 +1,32 @@
+
+## Generating Client libs 
+
+A [Protobuf File](https://api-docs.igdb.com/?shell#protobuf-file) is provided. 
+
+### Typescript 
+
+We use [stephenh/ts-proto: An idiomatic protobuf generator for TypeScript](https://github.com/stephenh/ts-proto) 
+- generated types are "just data", along with encode/decode factory methods - see [example-types](https://github.com/stephenh/ts-proto#example-types) 
+
+### Dart 
+
+We use [protobuf/protoc_plugin](https://github.com/dart-lang/protobuf/tree/master/protoc_plugin) 
+
+
+## CORS 
+
+From [CORS for JS and Ionic – IGDB API v3 (3000) docs](https://api-docs.igdb.com/?shell#cors-for-js-and-ionic):
+> This feature is not yet available. In the mean time where you can set up a [proxy server](https://stackoverflow.com/questions/25468100/simple-php-proxy-with-persistent-url), [Ionic](https://blog.ionicframework.com/handling-cors-issues-in-ionic/) also has a guide for this.
+
+### Solve with Firebase Hosting? 
+
+Specify URL that goes [via Firebase Hosting](https://firebase.google.com/docs/hosting/functions) so it's on the same domain as my app? 
+- [Answer to: Avoid CORS preflight for Firebase callable function](https://stackoverflow.com/a/55369529/1992736) 
+
+Can we [configure hosting behavior](https://firebase.google.com/docs/hosting/full-config) to provide a proxy? 
+
+## References
+- [Protocol Buffers  |  Google Developers](https://developers.google.com/protocol-buffers) 
+
+
+
