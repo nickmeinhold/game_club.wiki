@@ -18,12 +18,21 @@ We use [protobuf/protoc_plugin](https://github.com/dart-lang/protobuf/tree/maste
 From [CORS for JS and Ionic – IGDB API v3 (3000) docs](https://api-docs.igdb.com/?shell#cors-for-js-and-ionic):
 > This feature is not yet available. In the mean time where you can set up a [proxy server](https://stackoverflow.com/questions/25468100/simple-php-proxy-with-persistent-url), [Ionic](https://blog.ionicframework.com/handling-cors-issues-in-ionic/) also has a guide for this.
 
+[HttpClient class](https://api.dart.dev/stable/2.9.0/dart-io/HttpClient-class.html) has a [findProxy property](https://api.dart.dev/stable/2.9.0/dart-io/HttpClient/findProxy.html) 
+- tried using dio to [set the proxy](https://github.com/flutterchina/dio#using-proxy) but doesn't seem to work on web 
 
 ### Solve with Cloud Function? 
 
-[7kfpun/cors-proxy: CORS Proxy calls with Cloud Functions](https://github.com/7kfpun/cors-proxy) 
+Docs
+- [Call functions from your app  |  Firebase](https://firebase.google.com/docs/functions/callable) 
+- [Call functions via HTTP requests  |  Firebase](https://firebase.google.com/docs/functions/http-events) 
 
-[how to self-host an instance of cors-anywhere on firebase function · Issue #160 · Rob--W/cors-anywhere](https://github.com/Rob--W/cors-anywhere/issues/160)
+Examples
+- [7kfpun/cors-proxy: CORS Proxy calls with Cloud Functions](https://github.com/7kfpun/cors-proxy) 
+- [how to self-host an instance of cors-anywhere on firebase function · Issue #160 · Rob--W/cors-anywhere](https://github.com/Rob--W/cors-anywhere/issues/160)
+
+Packages 
+- [cloud_functions | Flutter Package](https://pub.dev/packages/cloud_functions)
 
 ### Solve with Firebase Hosting? 
 
