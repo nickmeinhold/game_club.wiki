@@ -25,6 +25,13 @@ Specify URL that goes [via Firebase Hosting](https://firebase.google.com/docs/ho
 
 Can we [configure hosting behavior](https://firebase.google.com/docs/hosting/full-config) to provide a proxy? 
 
+Different but related: [Avoid CORS preflight for Firebase callable function](https://www.thetopsites.net/article/58023292.shtml) 
+
+#### Rewrite rules  
+
+With rewrite rules, you can direct requests that match specific patterns to a single destination. For example, to direct all requests from the page /bigben on your Hosting site to execute the bigben function.
+-- https://firebase.google.com/docs/hosting/functions#direct_requests_to_function 
+
 ## References
 - [Protocol Buffers  |  Google Developers](https://developers.google.com/protocol-buffers) 
 
