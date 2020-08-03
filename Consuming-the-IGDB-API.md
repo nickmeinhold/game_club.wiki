@@ -18,9 +18,9 @@ We use [protobuf/protoc_plugin](https://github.com/dart-lang/protobuf/tree/maste
 From [CORS for JS and Ionic – IGDB API v3 (3000) docs](https://api-docs.igdb.com/?shell#cors-for-js-and-ionic):
 > This feature is not yet available. In the mean time where you can set up a [proxy server](https://stackoverflow.com/questions/25468100/simple-php-proxy-with-persistent-url), [Ionic](https://blog.ionicframework.com/handling-cors-issues-in-ionic/) also has a guide for this.
 
-### Use a Proxy 
+### Using a Proxy 
 
-I attempted to proxy with dio but doesn't work as `_dio.httpClientAdapter` is not a `DefaultHttpClientAdapter` when app is on web and `BrowserHttpClientAdapter` does not seem to allow setting or modifying the underlying `HttpClient`. 
+Dio has the ability to set a proxy in the underlying `HttpClient` however `dio.httpClientAdapter` is not a `DefaultHttpClientAdapter` when building for web and the replacement (`BrowserHttpClientAdapter`) does not seem to allow setting or modifying the underlying `HttpClient`. The below code works on desktop but not web: 
 
 ```Dart
 (_dio.httpClientAdapter as DefaultHttpClientAdapter).onHttpClientCreate = (HttpClient client) {
