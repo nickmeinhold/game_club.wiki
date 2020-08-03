@@ -18,10 +18,23 @@ We use [protobuf/protoc_plugin](https://github.com/dart-lang/protobuf/tree/maste
 From [CORS for JS and Ionic – IGDB API v3 (3000) docs](https://api-docs.igdb.com/?shell#cors-for-js-and-ionic):
 > This feature is not yet available. In the mean time where you can set up a [proxy server](https://stackoverflow.com/questions/25468100/simple-php-proxy-with-persistent-url), [Ionic](https://blog.ionicframework.com/handling-cors-issues-in-ionic/) also has a guide for this.
 
+### Use a Proxy 
+
+I attempted to proxy with dio but doesn't work as `_dio.httpClientAdapter` is not a `DefaultHttpClientAdapter` when app is on web and `BrowserHttpClientAdapter` does not seem to allow setting or modifying the underlying `HttpClient`. 
+
+```Dart
+(_dio.httpClientAdapter as DefaultHttpClientAdapter).onHttpClientCreate = (HttpClient client) {
+   client.findProxy = (Uri uri) {
+     // proxy all request to cloud function
+     return 'PROXY https://us-central1-game-club-melbourne.cloudfunctions.net';
+   };
+};
+```
+
 [HttpClient class](https://api.dart.dev/stable/2.9.0/dart-io/HttpClient-class.html) has a [findProxy property](https://api.dart.dev/stable/2.9.0/dart-io/HttpClient/findProxy.html) 
 - tried using dio to [set the proxy](https://github.com/flutterchina/dio#using-proxy) but doesn't seem to work on web 
 
-### Solve with Cloud Function? 
+#### Solve with Cloud Function? 
 
 Docs
 - [Call functions from your app  |  Firebase](https://firebase.google.com/docs/functions/callable) 
@@ -34,7 +47,7 @@ Examples
 Packages 
 - [cloud_functions | Flutter Package](https://pub.dev/packages/cloud_functions)
 
-### Solve with Firebase Hosting? 
+#### Solve with Firebase Hosting? 
 
 Specify URL that goes [via Firebase Hosting](https://firebase.google.com/docs/hosting/functions) so it's on the same domain as my app? 
 - [Answer to: Avoid CORS preflight for Firebase callable function](https://stackoverflow.com/a/55369529/1992736) 
@@ -43,7 +56,7 @@ Can we [configure hosting behavior](https://firebase.google.com/docs/hosting/ful
 
 Different but related: [Avoid CORS preflight for Firebase callable function](https://www.thetopsites.net/article/58023292.shtml) 
 
-#### Rewrite rules  
+##### Rewrite rules  
 
 With rewrite rules, you can direct requests that match specific patterns to a single destination. For example, to direct all requests from the page /bigben on your Hosting site to execute the bigben function.
 -- https://firebase.google.com/docs/hosting/functions#direct_requests_to_function 
