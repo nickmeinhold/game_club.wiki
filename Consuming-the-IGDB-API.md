@@ -34,11 +34,15 @@ Dio has the ability to set a proxy in the underlying `HttpClient` however `dio.h
 [HttpClient class](https://api.dart.dev/stable/2.9.0/dart-io/HttpClient-class.html) has a [findProxy property](https://api.dart.dev/stable/2.9.0/dart-io/HttpClient/findProxy.html) 
 - tried using dio to [set the proxy](https://github.com/flutterchina/dio#using-proxy) but doesn't seem to work on web 
 
-#### Solve with Cloud Function? 
+#### With Cloud Functions 
 
 Docs
+- [HTTP Functions  |  Cloud Functions Documentation > Authentication and CORS](https://cloud.google.com/functions/docs/writing/http#authentication_and_cors)
 - [Call functions from your app  |  Firebase](https://firebase.google.com/docs/functions/callable) 
 - [Call functions via HTTP requests  |  Firebase](https://firebase.google.com/docs/functions/http-events) 
+
+Answers 
+- [javascript - Enabling CORS in Cloud Functions for Firebase - Stack Overflow](https://stackoverflow.com/questions/42755131/enabling-cors-in-cloud-functions-for-firebase) 
 
 Examples
 - [7kfpun/cors-proxy: CORS Proxy calls with Cloud Functions](https://github.com/7kfpun/cors-proxy) 
@@ -47,7 +51,7 @@ Examples
 Packages 
 - [cloud_functions | Flutter Package](https://pub.dev/packages/cloud_functions)
 
-#### Solve with Firebase Hosting? 
+#### With Firebase Hosting 
 
 Specify URL that goes [via Firebase Hosting](https://firebase.google.com/docs/hosting/functions) so it's on the same domain as my app? 
 - [Answer to: Avoid CORS preflight for Firebase callable function](https://stackoverflow.com/a/55369529/1992736) 
